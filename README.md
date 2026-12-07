@@ -1,8 +1,8 @@
 # NexusFlow Local RAG
 
 A fully local Retrieval-Augmented Generation (RAG) system built for a
-software engineering portfolio. Every component — document loading,
-chunking, embedding, vector storage, and generation — runs on your
+software engineering portfolio. Every component ï¿½ document loading,
+chunking, embedding, vector storage, and generation ï¿½ runs on your
 machine with no external API calls.
 
 ## Stack
@@ -21,18 +21,18 @@ machine with no external API calls.
 ```
 rag_portfolio/
 +-- data/
-¦   +-- documents/          # Markdown corpus (ingestion input)
-¦   +-- chroma_db/          # ChromaDB persistent storage (created at runtime)
+ï¿½   +-- documents/          # Markdown corpus (ingestion input)
+ï¿½   +-- chroma_db/          # ChromaDB persistent storage (created at runtime)
 +-- src/
-¦   +-- config.py           # Paths, model names, chunking / retrieval settings
-¦   +-- embeddings.py       # BAAI/bge-small-en-v1.5 loader
-¦   +-- ingest.py           # Load ? split ? embed ? store pipeline
-¦   +-- retrieval.py        # ChromaDB similarity search
-¦   +-- generator.py        # Local LLM (Ollama) + extractive fallback
-¦   +-- rag_chain.py        # Orchestrates retrieve ? generate
-¦   +-- cli.py              # Command-line interface
+ï¿½   +-- config.py           # Paths, model names, chunking / retrieval settings
+ï¿½   +-- embeddings.py       # BAAI/bge-small-en-v1.5 loader
+ï¿½   +-- ingest.py           # Load ? split ? embed ? store pipeline
+ï¿½   +-- retrieval.py        # ChromaDB similarity search
+ï¿½   +-- generator.py        # Local LLM (Ollama) + extractive fallback
+ï¿½   +-- rag_chain.py        # Orchestrates retrieve ? generate
+ï¿½   +-- cli.py              # Command-line interface
 +-- tests/
-¦   +-- test_ingest.py
+ï¿½   +-- test_ingest.py
 +-- app.py                  # Optional Streamlit / Gradio demo UI
 +-- requirements.txt
 +-- README.md
@@ -74,16 +74,6 @@ python src/cli.py --interactive
 python -m tests.test_ingest
 ```
 
-## What this demonstrates to recruiters
-
-- **Data ingestion**: unstructured markdown ? structured chunks with metadata
-- **Embedding**: local sentence-transformers model, no API keys required
-- **Vector storage**: persistent ChromaDB with cosine similarity
-- **Retrieval**: top-k semantic search with source traceability
-- **Generation**: RAG prompt engineering with citation of source documents
-- **Graceful degradation**: works with or without a local LLM
-- **System design**: documented trade-offs in `DESIGN.md`
-
 ## Notes
 
 - The first run downloads `BAAI/bge-small-en-v1.5` from HuggingFace (~33 MB).
@@ -91,3 +81,4 @@ python -m tests.test_ingest
 - To use the LLM generator, install [Ollama](https://ollama.com) and pull a
   model (e.g. `ollama pull llama3.2:3b`), then set `USE_OLLAMA = True` in
   `src/config.py`. Without Ollama, the system uses the extractive fallback.
+
